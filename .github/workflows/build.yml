@@ -1,9 +1,5 @@
-name: Build Plugin
-
-on:
-  push:
-  workflow_dispatch:
-
+name: Build
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,9 +9,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Build with Maven
-        run: mvn clean package
+      - run: unzip -q TyroxTrollEngine-kaynak.zip && cd TyroxTrollEngine-kaynak && mvn -B package
       - uses: actions/upload-artifact@v4
         with:
-          name: Plugin-JAR
-          path: target/*.jar
+          name: TyroxTrollEngine
+          path: TyroxTrollEngine-kaynak/target/TyroxTrollEngine-1.0.0.jar
